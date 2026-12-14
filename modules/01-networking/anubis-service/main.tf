@@ -14,8 +14,7 @@ locals {
   bot_policies = <<-EOT
   bots:
     - name: unblock-subdomains
-      headers_regex:
-        Host: ^(tandoor|maps)\.blackchaosnl\.myaddr\.dev$
+      expression: 'host in ["tandoor.blackchaosnl.myaddr.dev", "maps.blackchaosnl.myaddr.dev", "hades.blackchaosnl.myaddr.dev"]'
       action: ALLOW
     # You can import the entire default config with this macro:
     - import: (data)/meta/default-config.yaml

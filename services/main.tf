@@ -67,6 +67,18 @@ module "dawarich" {
   networks    = [module.infrastructure_int.name]
 }
 
+module "headplane" {
+  source = "${local.module_dir}/30-services-software/headplane-service"
+  volume_path = "${local.root_volume}/vpn"
+  networks    = [module.infrastructure_int.name]
+}
+
+module "headscale" {
+  source = "${local.module_dir}/30-services-software/headscale-service"
+  volume_path = "${local.root_volume}/vpn"
+  networks    = [module.infrastructure_int.name]
+}
+
 module "arma3" {
   source = "${local.module_dir}/20-services-entertainment/arma-service"
   volume_path = "${local.root_volume}/arma3"
