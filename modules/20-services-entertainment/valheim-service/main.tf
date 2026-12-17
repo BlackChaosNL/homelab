@@ -32,6 +32,7 @@ module "valheim" {
   image          = local.image
   tag            = local.tag
   networks       = var.networks
+  env_vars       = local.env_vars
   restart_policy = "always"
   ports = [
     {
